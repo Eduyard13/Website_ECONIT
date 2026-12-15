@@ -80,9 +80,8 @@ if (search)
   );
 async function catalog() {
   $("#count").textContent = "Загружаем перечень…";
-  const entries = await (
-    await fetch(new URL("fkko.json", import.meta.url))
-  ).json();
+  /** @type {string[][] | undefined} */
+  let entries;
   const { q, prefix } = search.elements,
     results = $("#results"),
     pages = $("#pages");
@@ -145,6 +144,7 @@ async function catalog() {
     const params = new URLSearchParams(location.search);
     q.value = params.get("q") || "";
     prefix.value = params.get("prefix") || "";
+    if (!entries) return;
     const matches = find(entries, q.value, prefix.value),
       last = Math.ceil(matches.length / 20),
       page = Math.max(1, Math.min(last, parseInt(params.get("page")) || 1));
@@ -208,6 +208,10 @@ async function catalog() {
       pages.append(btn);
     }
   }
+  render();
+  entries = await (
+    await fetch(new URL("fkko.json", import.meta.url))
+  ).json();
   render();
 }
 if ($(".model")) import("./relief.js").then(m=>m.start($(".model"))).catch(()=>{});
