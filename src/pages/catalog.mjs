@@ -1,7 +1,7 @@
 import { date, url } from "../data/site.mjs";
 import { cta } from "../components/ui.mjs";
 import data from "../data/fkko.json" with { type: "json" };
-const download = `<a class="xls-download" href="${url("ECONIT_FKKO.xlsx")}" download="ECONIT_FKKO.xlsx"><svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать Excel</a>`;
+const download = `<a class="xls-download" href="${url("ECONIT_FKKO.xlsx?v=12")}" download="ECONIT_FKKO.xlsx"><svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать Excel</a>`;
 const count=data.unique.toLocaleString("ru-RU");
 const escapeText=t=>t.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 export const preview={

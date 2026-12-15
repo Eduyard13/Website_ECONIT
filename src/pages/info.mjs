@@ -1,3 +1,4 @@
+import {url} from "../data/site.mjs";
 import connect, {bank} from "./connect.mjs";
 import { readFileSync } from "node:fs";
 import { link } from "../components/ui.mjs";
@@ -25,7 +26,7 @@ const intro=(title,description,art)=>{
  return `<section class="opening ${art}-opening">
  <div><div class="trail">${link("", "Главная")}<span>/</span>${tech?"Технология":"О компании"}</div>
  <h1>${title}</h1><p>${description}</p>
- <a class="explore" href="${tech?"#process":"#partners"}">${tech?"Изучить материалы":"Наши партнёры"}<i class="arrow down" aria-hidden="true"></i></a></div>
+ <a class="explore" href="${tech?url("fkko/"):"#partners"}">${tech?"Открыть каталог ФККО":"Наши партнёры"}<i class="arrow${tech?"":" down"}" aria-hidden="true"></i></a></div>
  <div class="picture ${art}" aria-hidden="true"></div></section>`
 };
 const chapter = (title,description,art,items) => ({
