@@ -1,3 +1,4 @@
+import {social} from "../components/social.mjs";
 import { readFileSync } from "node:fs";
 import { mail, phone, company, inn, ogrn, messengers } from "../data/site.mjs";
 import { contacts, link, cta } from "../components/ui.mjs";
@@ -45,16 +46,7 @@ export default {
   contacts: page(
     "Контакты",
     "Бесплатная консультация по технологии ЭКОНИТ и условиям внедрения.",
-    `<section class="block split contact"><div>${contacts}<button data-copy="${phone}">Скопировать телефон</button><button data-copy="${mail}">Скопировать почту</button>${Object.entries(
-      messengers,
-    )
-      .map(
-        ([k, v]) =>
-          `<a href="${v}">${k} <i class="arrow" aria-hidden="true"></i></a>`,
-      )
-      .join(
-        "",
-      )}</div><div><h2>${company}</h2><p>ИНН ${inn}<br>ОГРН ${ogrn}</p>${cta()}</div></section>`,
+    `<section class="block split contact"><div>${contacts}<button data-copy="${phone}">Скопировать телефон</button><button data-copy="${mail}">Скопировать почту</button>${social}</div><div><h2>${company}</h2><p>ИНН ${inn}<br>ОГРН ${ogrn}</p>${cta()}</div></section>`,
   ),
   privacy: page(
     "Политика конфиденциальности",

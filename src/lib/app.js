@@ -119,6 +119,7 @@ async function catalog() {
     render();
   }
   let typing = false;
+  document.querySelectorAll(".examples button").forEach(button => button.addEventListener("click", () => { q.value = button.textContent; prefix.value = ""; typing = false; update(); q.focus({preventScroll:true}); }));
   search.oninput = () => {
     update(1, typing);
     typing = true;
@@ -209,3 +210,4 @@ async function catalog() {
   }
   render();
 }
+if ($(".model")) import("./relief.js").then(m=>m.start($(".model"))).catch(()=>{});

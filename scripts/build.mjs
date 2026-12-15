@@ -34,7 +34,7 @@ writeFileSync(
 );
 writeFileSync(
   "dist/style.css",
-  ["fonts", "base", "home", "catalog", "mobile"]
+  ["fonts", "base", "home", "catalog", "mobile", "finish"]
     .map((n) => readFileSync("src/styles/" + n + ".css", "utf8"))
     .join("\n"),
 );

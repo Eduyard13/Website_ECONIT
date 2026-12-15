@@ -23,7 +23,7 @@
   line-height: 1.025;
   letter-spacing: -0.057em;
   margin: 1.72vw 0 2.1vw;
-  color: #060607;
+  color: #1d2735;
 }
 .intro p {
   font-size: 1.83vw;
@@ -78,30 +78,6 @@
   top: 50%;
   z-index: 1;
 }
-@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (update: fast) {
-  @supports (animation-timeline: scroll()) {
-    .model img:first-child {
-      animation: rise linear both;
-      animation-timeline: scroll();
-      animation-range: 0 45vw;
-    }
-    .model img:last-child {
-      animation: fall linear both;
-      animation-timeline: scroll();
-      animation-range: 0 45vw;
-    }
-  }
-}
-@keyframes rise {
-  to {
-    translate: 0 -10%;
-  }
-}
-@keyframes fall {
-  to {
-    translate: 0 9%;
-  }
-}
 .strip {
   background: #fff;
   border-top: 1.5px solid;
@@ -125,7 +101,7 @@
   height: 100%;
 }
 .strip input::placeholder {
-  color: #252525;
+  color: #303c50;
 }
 .strip div:before,
 .strip div:after {
@@ -146,7 +122,7 @@
   top: 64%;
   width: 0.62vw;
   height: 2px;
-  background: black;
+  background: var(--ink);
   transform: rotate(45deg);
 }
 .strip button {

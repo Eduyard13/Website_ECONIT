@@ -9,6 +9,7 @@ export const phone = "+7 499 113-47-43",
   inn = "7720495825",
   ogrn = "1207700054528";
 export const messengers = {
+  MAX: null,
   Telegram: "https://t.me/name1_1family",
   WhatsApp: "https://wa.me/79688352494",
 };
