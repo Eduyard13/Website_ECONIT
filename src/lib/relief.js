@@ -101,26 +101,26 @@ export async function start(host){
     pause.textContent=paused?"▶":"Ⅱ";
     pause.setAttribute("aria-label",paused?"Продолжить анимацию":"Приостановить анимацию");
   }
-  label();
-  let begin=0,assembling=true;
+  let optIn=false;
+  try { optIn=localStorage.getItem("econit-motion")==="on" } catch {}
+  const minimal=()=>reduced.matches&&!optIn;
+  let begin=0,assembling=false,ready=false;
   function progress(){
-    if(manual!==null)return manual;
-    if(reduced.matches)return .48;
     const distance=innerWidth>760?Math.min(innerHeight*.30,innerWidth*.19):Math.min(220,innerWidth*.48);
-    return Math.max(0,Math.min(1,scrollY/distance));
+    return manual??Math.max(0,Math.min(1,scrollY/distance));
   }
   function paint(now){
     const t=(now-begin)/1000;
-    if(!begin)begin=now;
-    const phase=Math.min(1,Math.max(0,(now-begin-180)/1280));
-    if(phase===1||scrollY>0||reduced.matches)assembling=false;
+    const phase=Math.min(1,Math.max(0,(t-.4)/1.65));
+    if(phase===1||scrollY>0)assembling=false;
     const target=assembling?1-phase*phase*(3-2*phase):progress();
-    gap+= (target-gap)*(reduced.matches?1:.21);
+    gap+=(target-gap)*(minimal()?1:.24);
     if(Math.abs(target-gap)<.001)gap=target;
+    host.dataset.gap=gap.toFixed(3);
     x+=(dx-x)*.12;y+=(dy-y)*.12;
-    const text=target>.5?"Собрать слои":"Раздвинуть слои";
+    const text=gap>.5?"Собрать слои":"Раздвинуть слои";
     if(control.textContent!==text)control.textContent=text;
-    if(draw&&host.classList.contains("rendered")){
+    if(!minimal()&&draw&&host.classList.contains("rendered")){
       draw(x+.045*Math.sin(t),y+.015*Math.cos(t),gap,t);
     }else{
       images.forEach((img,i)=>{
@@ -132,27 +132,60 @@ export async function start(host){
     }
   }
   function loop(now){
-    if(!visible||paused||reduced.matches)return;
-    frame=requestAnimationFrame(loop);
-    if(now-last>24){last=now;paint(now)}
+    frame=0;
+    if(!ready||!visible||paused)return;
+    if(minimal()||now-last>20){last=now;paint(now)}
+    if(!minimal())wake();
   }
-  function resume(){cancelAnimationFrame(frame);paint(performance.now());frame=requestAnimationFrame(loop)}
-  function toggle(){
-    assembling=false;manual=progress()>.5?0:1;
-    paused=false;label();resume();
+  function wake(){
+    if(!frame&&ready&&visible&&!paused)frame=requestAnimationFrame(loop);
   }
-  control.onclick=host.onclick=toggle;
-  pause.onclick=()=>{paused=!paused;label();if(!paused)resume()};
-  addEventListener("scroll",()=>{manual=null},{passive:true});
+  function restart(){
+    if(!ready)return;
+    paused=false;manual=null;label();
+    pause.classList.toggle("enable",minimal());
+    if(minimal()){
+      pause.textContent="▶ Анимация";
+      pause.setAttribute("aria-label","Включить анимацию слоёв");
+      host.classList.remove("rendered");
+    }else{
+      if(!draw){
+        try{draw=scene(host,images)}catch{draw=null}
+      }
+      host.classList.toggle("rendered",!!draw);
+    }
+    assembling=!minimal()&&scrollY===0;
+    gap=assembling?1:progress();
+    begin=performance.now();
+    paint(begin);wake();
+  }
+  control.onclick=host.onclick=()=>{
+    assembling=false;manual=(manual??gap)>.5?0:1;
+    paused=false;if(!minimal())label();wake();
+  };
+  pause.onclick=()=>{
+    if(minimal()){
+      optIn=true;
+      try{localStorage.setItem("econit-motion","on")}catch{}
+      restart();return;
+    }
+    if(reduced.matches){
+      optIn=false;
+      try{localStorage.removeItem("econit-motion")}catch{}
+      restart();return;
+    }
+    paused=!paused;label();wake();
+  };
+  addEventListener("scroll",()=>{manual=null;wake()},{passive:true});
+  addEventListener("resize",wake);
   host.onpointermove=e=>{
     const r=host.getBoundingClientRect();
     dx=((e.clientX-r.left)/r.width-.5)*.24;
     dy=((e.clientY-r.top)/r.height-.5)*.1;
   };
   host.onpointerleave=()=>{dx=dy=0};
-  reduced.onchange=resume;
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!paused&&begin)resume()}).observe(host);
+  reduced.onchange=restart;
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).observe(host);
   await Promise.all(images.map(img=>img.decode().catch(()=>{})));
-  begin=performance.now();resume();
-  if(!reduced.matches){draw=scene(host,images);resume()}
+  ready=true;restart();
 }

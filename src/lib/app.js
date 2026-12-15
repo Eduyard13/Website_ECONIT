@@ -214,7 +214,7 @@ async function catalog() {
   ).json();
   render();
 }
-if ($(".model")) import(new URL("relief.js?v=7",import.meta.url).href).then(m=>m.start($(".model"))).catch(()=>{});
+if ($(".model")) import(new URL("relief.js?v=9",import.meta.url).href).then(m=>m.start($(".model"))).catch(()=>{});
 const header=$("header");
 function shrink(){ header.classList.toggle("compact",scrollY>45) }
 shrink();
