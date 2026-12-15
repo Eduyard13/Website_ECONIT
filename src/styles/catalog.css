@@ -1,0 +1,81 @@
+.catalog {
+  min-height: 75vh;
+  padding-top: 4vw;
+}
+.catalog p {
+  max-width: 75ch;
+}
+#search,
+.selection,
+#pages,
+#results label,
+#results > div {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+#search {
+  align-items: end;
+  margin: 2rem 0;
+  scroll-margin: 20px;
+}
+#search label:first-child {
+  flex: 1;
+}
+#search label:nth-child(2) {
+  width: 18%;
+}
+#search input {
+  margin-top: 8px;
+  height: 54px;
+}
+#search button,
+.selection a {
+  height: 54px;
+}
+.selection {
+  padding: 10px;
+  background: #e5e3de;
+  flex-wrap: wrap;
+}
+#results > div {
+  border-top: 1px solid var(--line);
+  padding: 0.9rem 0;
+}
+#results label {
+  flex: 1;
+  cursor: pointer;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#results label:has(:checked) {
+  color: var(--blue);
+}
+#results button,
+#pages button,
+#count {
+  color: var(--blue);
+}
+code {
+  font: 1rem Plex;
+}
+mark {
+  background: #ffe488;
+}
+input[type="checkbox"] {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  accent-color: var(--blue);
+}
+#pages {
+  margin-top: 2rem;
+  gap: 6px;
+}
+#pages button {
+  width: 44px;
+}
+#pages button:disabled {
+  background: var(--blue);
+  color: white;
+}

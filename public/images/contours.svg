@@ -1,0 +1,6 @@
+<svg viewBox="0 0 960 780" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+<defs><path id="c" d="M37 360C-20 305 58 200 176 206S323 84 455 82 618 -46 710 72 845 44 901 157 1048 285 922 352 910 493 833 522 702 710 580 667 420 605 256 676 189 584 79 560 146 417 37 360Z"/>
+<g id="plus" stroke="#193dff" stroke-width="2"><path d="M-18 0H18M0 -18V18"/></g></defs>
+<g fill="none" stroke="#595650" stroke-width=".65" opacity=".37"><use href="#c"/><use href="#c" transform="translate(-24 -19) scale(1.05)"/><use href="#c" transform="translate(-48 -39) scale(1.1)"/><use href="#c" transform="translate(24 19) scale(.95)"/></g>
+<path stroke="#193dff" stroke-dasharray="4 4" opacity=".7" fill="none" d="M120 120H840V670H120Z"/>
+<use href="#plus" x="120" y="120"/><use href="#plus" x="840" y="120"/><use href="#plus" x="120" y="670"/><use href="#plus" x="840" y="670"/></svg>

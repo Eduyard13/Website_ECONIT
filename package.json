@@ -1,0 +1,20 @@
+{
+  "name": "econit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && node scripts/serve.mjs",
+    "build": "node scripts/build.mjs && node tests/links.mjs",
+    "check": "tsc && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/golos-text": "5.3.1",
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@types/node": "26.6.12",
+    "lighthouse": "13.8.0",
+    "playwright": "1.66.0",
+    "prettier": "3.10.3",
+    "typescript": "7.0.2"
+  }
+}
