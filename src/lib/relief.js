@@ -90,7 +90,7 @@ export async function start(host){
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const images=Array.from(host.querySelectorAll("img"));
   let draw, paused=false, manual=null, visible=true, frame=0, last=0;
-  let gap=.25, x=0,y=0,dx=0,dy=0;
+  let gap=1, x=0,y=0,dx=0,dy=0;
   const control=document.createElement("button");
   control.className="separate";
   host.after(control);
@@ -102,7 +102,7 @@ export async function start(host){
     pause.setAttribute("aria-label",paused?"Продолжить анимацию":"Приостановить анимацию");
   }
   label();
-  const begin=performance.now();
+  let begin=0,assembling=true;
   function progress(){
     if(manual!==null)return manual;
     if(reduced.matches)return .48;
@@ -111,7 +111,10 @@ export async function start(host){
   }
   function paint(now){
     const t=(now-begin)/1000;
-    const target=progress();
+    if(!begin)begin=now;
+    const phase=Math.min(1,Math.max(0,(now-begin-180)/1280));
+    if(phase===1||scrollY>0||reduced.matches)assembling=false;
+    const target=assembling?1-phase*phase*(3-2*phase):progress();
     gap+= (target-gap)*(reduced.matches?1:.21);
     if(Math.abs(target-gap)<.001)gap=target;
     x+=(dx-x)*.12;y+=(dy-y)*.12;
@@ -135,7 +138,7 @@ export async function start(host){
   }
   function resume(){cancelAnimationFrame(frame);paint(performance.now());frame=requestAnimationFrame(loop)}
   function toggle(){
-    manual=progress()>.5?0:1;
+    assembling=false;manual=progress()>.5?0:1;
     paused=false;label();resume();
   }
   control.onclick=host.onclick=toggle;
@@ -148,8 +151,8 @@ export async function start(host){
   };
   host.onpointerleave=()=>{dx=dy=0};
   reduced.onchange=resume;
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!paused)resume()}).observe(host);
-  resume();
-  await Promise.all(images.map(img=>img.decode()));
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!paused&&begin)resume()}).observe(host);
+  await Promise.all(images.map(img=>img.decode().catch(()=>{})));
+  begin=performance.now();resume();
   if(!reduced.matches){draw=scene(host,images);resume()}
 }

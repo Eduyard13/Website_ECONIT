@@ -214,7 +214,7 @@ async function catalog() {
   ).json();
   render();
 }
-if ($(".model")) import(new URL("relief.js?v=6",import.meta.url).href).then(m=>m.start($(".model"))).catch(()=>{});
+if ($(".model")) import(new URL("relief.js?v=7",import.meta.url).href).then(m=>m.start($(".model"))).catch(()=>{});
 const header=$("header");
 function shrink(){ header.classList.toggle("compact",scrollY>45) }
 shrink();
@@ -244,3 +244,38 @@ document.querySelectorAll("details.drop").forEach((el)=>{
     if(e.key==="Escape"&&drop.open){drop.open=false;drop.querySelector("summary").focus()}
   });
 });
+const options=document.querySelectorAll(".land-options button");
+options.forEach((option,i)=>option.addEventListener("click",()=>{
+  options.forEach((button,j)=>{
+    button.setAttribute("aria-expanded",String(i===j));
+    document.getElementById("land-"+j).hidden=i!==j;
+    $(".z"+j).dataset.on=String(i===j);
+  });
+}));
+const chapterBar=$(".chapters");
+if(chapterBar){
+  const blocks=Array.from(document.querySelectorAll("[data-chapter]"));
+  let previousId="";
+  const locate=()=>{
+    const line=chapterBar.getBoundingClientRect().bottom+45;
+    let active=blocks[0];
+    for(const block of blocks)if(block.getBoundingClientRect().top<=line)active=block;
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)active=blocks[blocks.length-1];
+    if(previousId===active.id)return;
+    previousId=active.id;
+    for(const a of chapterBar.querySelectorAll("a")){
+      if(a.hash==="#"+active.id){
+        a.setAttribute("aria-current","location");
+        chapterBar.scrollLeft=a.offsetLeft-(chapterBar.clientWidth-a.offsetWidth)/2;
+      }else a.removeAttribute("aria-current");
+    }
+    document.querySelectorAll(".fly a").forEach(a=>a.toggleAttribute("data-active",a.getAttribute("href").endsWith("#"+active.id)));
+  };
+  addEventListener("scroll",locate,{passive:true});
+  addEventListener("resize",locate);
+  addEventListener("load",locate);
+  new ResizeObserver(locate).observe($("main"));
+  locate();
+}
+const cardObserver=new IntersectionObserver(items=>items.forEach(item=>item.target.classList.toggle("lit",item.isIntersecting)),{rootMargin:"-17% 0px -17% 0px"});
+document.querySelectorAll(".projects article").forEach(card=>cardObserver.observe(card));

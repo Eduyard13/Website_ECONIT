@@ -22,7 +22,7 @@ export const projects = (home = false) =>
     scenarios
       .map(
         ([id, title, text, caption]) =>
-          `<article id="${id}"><figure>${img(id, caption)}<figcaption>${caption}</figcaption></figure><div><h3>${title}</h3><p>${text}</p>${home ? link("applications/#" + id, "Условия применения") : cta("Обсудить объект")}</div></article>`,
+          `<article id="${id}"><figure>${img(id, caption)}</figure><div><h3>${title}</h3><p>${text}</p>${home ? link("applications/#" + id, "Условия применения") : cta("Обсудить объект")}</div></article>`,
       )
       .join(""),
     "projects",
@@ -34,7 +34,10 @@ export const setup = section(
 );
 export const landBlock = section(
   "Где применяется технология?",
-  `<div class="split"><p>Компания перечисляет следующие категории и назначения земель. Возможность применения проверяют отдельно для каждого участка с учётом проекта и ограничений.</p><div>${lands.map(([name, text]) => `<details><summary>${name}</summary><p>${text}</p></details>`).join("")}</div></div>`,
+  `<p>Выберите категорию земель. Возможность применения проверяют отдельно для каждого участка с учётом проекта и ограничений.</p>
+  <div class="land-panel"><div class="land-options">${lands.map(([name,text],i)=>`<div><button aria-controls="land-${i}" aria-expanded="${!i}">${name}</button><p id="land-${i}" ${i?"hidden":""}>${text}</p></div>`).join("")}</div>
+  <div class="land-art" aria-hidden="true">${lands.map((_,i)=>`<div class="zone z${i}" data-on="${!i}"></div>`).join("")}</div></div>`,
+  "land","lands"
 );
 export const docs = (home = false) =>
   section(
@@ -44,7 +47,7 @@ export const docs = (home = false) =>
   );
 export const trust = section(
   "Нам доверяют",
-  `<p>Партнёры ЭКОНИТ в строительстве и обращении с отходами</p><div class="partners" id="partners">${partners.map((name, i) => `<img loading="lazy" tabindex="0" alt="${name}" title="${name}" src="${url("images/partners/" + (i + 2) + ".webp")}">`).join("")}</div>`,
+  `<p>Партнёры ЭКОНИТ в строительстве и обращении с отходами</p><div class="partners">${partners.map((name, i) => `<img loading="lazy" tabindex="0" alt="${name}" title="${name}" src="${url("images/partners/" + (i + 2) + ".webp")}">`).join("")}</div>`,
 );
 export const consultation = section(
   "Подходит ли технология ЭКОНИТ для вашей площадки?",
