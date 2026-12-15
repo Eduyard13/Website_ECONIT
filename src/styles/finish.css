@@ -103,7 +103,3 @@ mark{color:#082e6b;border-radius:3px}
  .catalog small{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.motion{position:absolute;bottom:18px;right:var(--pad);width:40px;height:40px;min-height:0;border-radius:50%;border:1px solid #123f9145;background:#ffffffbb;color:var(--blue);font-size:15px;z-index:3}
-.motion:hover{background:white}
-.model.paused img{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){.motion{display:none}}

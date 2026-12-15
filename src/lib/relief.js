@@ -1,6 +1,6 @@
 // Three textured relief meshes. Reconstruct the visible diamond faces in
 // orthographic space and derive micro-relief from the local texture.
-function scene(host, images) {
+function scene(host, images, wake) {
   const canvas=document.createElement("canvas");
   const gl=canvas.getContext("webgl2",{alpha:true,antialias:true});
   if(!gl) return null;
@@ -72,16 +72,16 @@ function scene(host, images) {
     gl.viewport(0,0,canvas.width,canvas.height);
   };
   resize();
-  new ResizeObserver(resize).observe(host);
-  canvas.addEventListener("webglcontextlost",()=>host.classList.remove("rendered"));
+  new ResizeObserver(()=>{resize();wake()}).observe(host);
+  canvas.addEventListener("webglcontextlost",()=>{host.classList.remove("rendered");wake()});
   host.append(canvas);
   host.classList.add("rendered");
-  return (yaw,pitch,gap,t)=>{
+  return (yaw,pitch,gap)=>{
     gl.clear(gl.COLOR_BUFFER_BIT);
     for(let i=2;i>=0;i--){
       gl.bindTexture(gl.TEXTURE_2D,textures[i]);
-      gl.uniform4f(pose,yaw+(1-i)*.043*Math.sin(t),pitch,
-        (1-i)*(.265+.39*gap)-.014+.008*Math.sin(t+i),gap);
+      gl.uniform4f(pose,yaw*(1+(1-i)*.18),pitch,
+        (1-i)*(.265+.39*gap)-.014,gap);
       gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
     }
   };
@@ -89,103 +89,54 @@ function scene(host, images) {
 export async function start(host){
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const images=Array.from(host.querySelectorAll("img"));
-  let draw, paused=false, manual=null, visible=true, frame=0, last=0;
-  let gap=1, x=0,y=0,dx=0,dy=0;
-  const control=document.createElement("button");
-  control.className="separate";
-  host.after(control);
-  const pause=document.createElement("button");
-  pause.className="motion";
-  control.after(pause);
-  function label(){
-    pause.textContent=paused?"▶":"Ⅱ";
-    pause.setAttribute("aria-label",paused?"Продолжить анимацию":"Приостановить анимацию");
-  }
-  let optIn=false;
-  try { optIn=localStorage.getItem("econit-motion")==="on" } catch {}
-  const minimal=()=>reduced.matches&&!optIn;
-  let begin=0,assembling=false,ready=false;
+  await Promise.all(images.map(img=>img.decode().catch(()=>{})));
+  let draw,frame=0,visible=true,x=0,y=0,dx=0,dy=0;
+  try{draw=scene(host,images,wake)}catch{host.classList.remove("rendered")}
+  const startTime=performance.now();
+  let intro=!reduced.matches&&scrollY<=0;
+  let gap=intro?1:progress();
   function progress(){
     const distance=innerWidth>760?Math.min(innerHeight*.30,innerWidth*.19):Math.min(220,innerWidth*.48);
-    return manual??Math.max(0,Math.min(1,scrollY/distance));
+    return Math.max(0,Math.min(1,scrollY/distance));
+  }
+  function wake(){
+    if(visible&&!frame)frame=requestAnimationFrame(paint);
   }
   function paint(now){
-    const t=(now-begin)/1000;
-    const phase=Math.min(1,Math.max(0,(t-.4)/1.65));
-    if(phase===1||scrollY>0)assembling=false;
-    const target=assembling?1-phase*phase*(3-2*phase):progress();
-    gap+=(target-gap)*(minimal()?1:.24);
-    if(Math.abs(target-gap)<.001)gap=target;
+    frame=0;
+    if(!visible)return;
+    const phase=Math.max(0,Math.min(1,(now-startTime-350)/1600));
+    if(phase===1||scrollY>0||reduced.matches)intro=false;
+    const target=intro?1-phase*phase*(3-2*phase):progress();
+    const ease=(a,b)=>reduced.matches||Math.abs(a-b)<.0005?b:a+(b-a)*.22;
+    gap=ease(gap,target);
+    x=ease(x,dx);y=ease(y,dy);
     host.dataset.gap=gap.toFixed(3);
-    x+=(dx-x)*.12;y+=(dy-y)*.12;
-    const text=gap>.5?"Собрать слои":"Раздвинуть слои";
-    if(control.textContent!==text)control.textContent=text;
-    if(!minimal()&&draw&&host.classList.contains("rendered")){
-      draw(x+.045*Math.sin(t),y+.015*Math.cos(t),gap,t);
+    const strength=reduced.matches ? .45 : 1;
+    if(draw&&host.classList.contains("rendered")){
+      draw(x*strength,y*strength,gap);
     }else{
       images.forEach((img,i)=>{
         const center=[.25,.56,.75][i];
         const dest=.5+(i-1)*(.13+.193*gap);
         img.style.setProperty("--shift",((dest-center)*195)+"%");
         img.style.setProperty("--zoom",String(.96-.32*gap));
+        img.style.transform="translate3d("+x*strength*(14-i*4)+"%,var(--shift),0) rotateY("+x*strength*35+"deg) rotateX("+(-y*strength*50)+"deg) scale(var(--zoom))";
       });
     }
+    if(intro||gap!==target||x!==dx||y!==dy)wake();
   }
-  function loop(now){
-    frame=0;
-    if(!ready||!visible||paused)return;
-    if(minimal()||now-last>20){last=now;paint(now)}
-    if(!minimal())wake();
-  }
-  function wake(){
-    if(!frame&&ready&&visible&&!paused)frame=requestAnimationFrame(loop);
-  }
-  function restart(){
-    if(!ready)return;
-    paused=false;manual=null;label();
-    pause.classList.toggle("enable",minimal());
-    if(minimal()){
-      pause.textContent="▶ Анимация";
-      pause.setAttribute("aria-label","Включить анимацию слоёв");
-      host.classList.remove("rendered");
-    }else{
-      if(!draw){
-        try{draw=scene(host,images)}catch{draw=null}
-      }
-      host.classList.toggle("rendered",!!draw);
-    }
-    assembling=!minimal()&&scrollY===0;
-    gap=assembling?1:progress();
-    begin=performance.now();
-    paint(begin);wake();
-  }
-  control.onclick=host.onclick=()=>{
-    assembling=false;manual=(manual??gap)>.5?0:1;
-    paused=false;if(!minimal())label();wake();
-  };
-  pause.onclick=()=>{
-    if(minimal()){
-      optIn=true;
-      try{localStorage.setItem("econit-motion","on")}catch{}
-      restart();return;
-    }
-    if(reduced.matches){
-      optIn=false;
-      try{localStorage.removeItem("econit-motion")}catch{}
-      restart();return;
-    }
-    paused=!paused;label();wake();
-  };
-  addEventListener("scroll",()=>{manual=null;wake()},{passive:true});
+  addEventListener("scroll",wake,{passive:true});
   addEventListener("resize",wake);
   host.onpointermove=e=>{
+    if(e.pointerType==="touch")return;
     const r=host.getBoundingClientRect();
-    dx=((e.clientX-r.left)/r.width-.5)*.24;
-    dy=((e.clientY-r.top)/r.height-.5)*.1;
+    dx=((e.clientX-r.left)/r.width-.5)*.32;
+    dy=((e.clientY-r.top)/r.height-.5)*.13;
+    wake();
   };
-  host.onpointerleave=()=>{dx=dy=0};
-  reduced.onchange=restart;
+  host.onpointerleave=()=>{dx=dy=0;wake()};
+  reduced.onchange=wake;
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).observe(host);
-  await Promise.all(images.map(img=>img.decode().catch(()=>{})));
-  ready=true;restart();
+  paint(startTime);
 }
