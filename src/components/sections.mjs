@@ -3,13 +3,13 @@ import { url, mail, partners, documents, date } from "../data/site.mjs";
 import { cta, img, link, section } from "./ui.mjs";
 import data from "../data/fkko.json" with { type: "json" };
 export const stats = section(
-  "Одна технология. Разные масштабы применения",
-  `<div class="split"><div><strong>${data.unique}</strong>уникальных кодов ФККО на ${date}<br>${link("fkko/", "Проверить перечень")}</div><div><strong>${partners.length}</strong>партнёров в строительстве и переработке<br>${link("company/", "Опыт ЭКОНИТ")}</div></div>`,
+  "ЭКОНИТ в цифрах",
+  `<div class="split"><div><strong>${data.unique}</strong>уникальных кодов ФККО на ${date}<br>${link("fkko/", "Проверить перечень")}</div><div><strong>${partners.length}</strong>партнёров в строительстве и переработке<br>${link("company/", "О нашей компании")}</div></div>`,
   "dark",
 );
 export const processBlock = (home = false) =>
   section(
-    "Как отходы становятся полезным материалом",
+    "С какими материалами мы работаем",
     `<div class="split materials"><div>${materials.map(([title, text, q], i) => `<details name="rock" ${i ? "" : "open"}><summary>${title}</summary><p>${text}</p>${link("fkko/?q=" + encodeURIComponent(q), "Найти в каталоге")}</details>`).join("")}${home ? link("technology/", "Подробнее о технологии") : ""}</div><div class="sample">${materials.map(([title], i) => img("layer" + i, title)).join("")}</div></div>`,
     "",
     "process",
@@ -29,12 +29,12 @@ export const projects = (home = false) =>
   );
 export const setup = section(
   "Что потребуется для внедрения?",
-  `<div class="split"><p>По оценке ЭКОНИТ, технология требует сравнительно простого оснащения площадки и небольшого расхода сорбента ЭКОНИТ. Сорбент используют при переработке отходов. Его назначение для конкретного состава и дозировку уточнит технолог.</p><div><p>Чтобы оценить затраты и сроки, подготовьте перечень отходов, объёмы и сведения о площадке. Обсудим состав оборудования, потребность в персонале и поставки сорбента.</p>${cta("Обсудить условия внедрения")}</div></div>`,
+  `<div class="split"><p>Мы разработали технологию с простыми требованиями к оснащению площадки и небольшим расходом сорбента ЭКОНИТ. Дозировку подбираем с учётом состава отходов.</p><div><p>Пришлите нам перечень отходов, объёмы и план площадки. Обсудим оборудование, численность персонала и поставки сорбента, чтобы оценить затраты и сроки.</p>${cta("Обсудить условия внедрения")}</div></div>`,
   "dark",
 );
 export const landBlock = section(
   "Где применяется технология?",
-  `<p>Выберите категорию земель. Возможность применения проверяют отдельно для каждого участка с учётом проекта и ограничений.</p>
+  `<p>Выберите категорию земель вашего участка. Мы проверим условия применения технологии с учётом проекта и ограничений территории.</p>
   <div class="land-panel"><div class="land-options">${lands.map(([name,text],i)=>`<div><button aria-controls="land-${i}" aria-expanded="${!i}">${name}</button><p id="land-${i}" ${i?"hidden":""}>${text}</p></div>`).join("")}</div>
   <div class="land-art" aria-hidden="true">${lands.map((_,i)=>`<div class="zone z${i}" data-on="${!i}"></div>`).join("")}</div></div>`,
   "land","lands"
@@ -42,15 +42,15 @@ export const landBlock = section(
 export const docs = (home = false) =>
   section(
     "Документы и экспертиза",
-    `<div class="split"><p>По информации ЭКОНИТ, технология прошла государственную экологическую экспертизу (ГЭЭ). Для проверки условий по вашему объекту запросите заключение у компании.</p><div>${home ? link("documents/", "Условия применения") : `<p>Компания указывает бессрочность применения технологии и охват основных регионов России. В открытом описании нет реквизитов заключения, его срока и перечня регионов. До начала работ сверьте эти условия с оригиналами документов.</p>${documents.map((d) => (d.file ? link(d.file, d.name) : "<p>" + d.name + " — по запросу</p>")).join("")}<a class="btn" href="mailto:${mail}?subject=${encodeURIComponent("Запрос документов ЭКОНИТ")}">Запросить документы <i class="arrow" aria-hidden="true"></i></a>`}</div></div>`,
+    `<div class="split"><p>Наша технология прошла государственную экологическую экспертизу (ГЭЭ). По запросу мы предоставим заключение и технологический регламент.</p><div>${home ? link("documents/", "Условия применения") : `<p>До начала работ мы уточним, какие условия действуют в вашем регионе, и разъясним сроки действия документов по вашему проекту.</p>${documents.map((d) => (d.file ? link(d.file, d.name) : "<p>" + d.name + " — по запросу</p>")).join("")}<a class="btn" href="mailto:${mail}?subject=${encodeURIComponent("Запрос документов ЭКОНИТ")}">Запросить документы <i class="arrow" aria-hidden="true"></i></a>`}</div></div>`,
     "concrete",
   );
 export const trust = section(
   "Нам доверяют",
-  `<p>Партнёры ЭКОНИТ в строительстве и обращении с отходами</p><div class="partners">${partners.map((name, i) => `<img loading="lazy" tabindex="0" alt="${name}" title="${name}" src="${url("images/partners/" + (i + 2) + ".webp")}">`).join("")}</div>`,
+  `<p>Мы сотрудничаем со строительными компаниями и предприятиями по переработке отходов.</p><div class="partners">${partners.map((name, i) => `<img loading="lazy" tabindex="0" alt="${name}" title="${name}" src="${url("images/partners/" + (i + 2) + ".webp")}">`).join("")}</div>`,
 );
 export const consultation = section(
-  "Подходит ли технология ЭКОНИТ для вашей площадки?",
-  `<p>Расскажите о площадке, видах отходов и планируемых объёмах переработки. На бесплатной консультации обсудим, как применить технологию на вашем объекте.</p>${cta()}`,
+  "Обсудим вашу площадку",
+  `<p>Расскажите о площадке, видах отходов и планируемых объёмах переработки. На бесплатной консультации обсудим, как применить нашу технологию на вашем объекте.</p>${cta()}`,
   "blue",
 );

@@ -222,12 +222,12 @@ addEventListener("scroll",shrink,{passive:true});
 document.querySelectorAll("details.drop").forEach((el)=>{
   const drop=/** @type {HTMLDetailsElement} */(el);
   let hover=false,delay;
-  drop.onpointerenter=e=>{
+  const pair=drop.parentElement;pair.onpointerenter=e=>{
     if(e.pointerType!=="mouse"||innerWidth<=1024)return;
     clearTimeout(delay);
     if(!drop.open){hover=true;drop.open=true}
   };
-  drop.onpointerleave=()=>{delay=setTimeout(()=>{
+  pair.onpointerleave=()=>{delay=setTimeout(()=>{
     if(innerWidth>1024&&!drop.matches(":focus-within"))drop.open=false;
     hover=false
   },180)};
