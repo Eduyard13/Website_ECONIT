@@ -1,0 +1,259 @@
+@media (max-width: 1024px) {
+  header {
+    height: 70px;
+    font-size: 17px;
+  }
+  .logo {
+    font-size: 25px;
+    width: 165px;
+    gap: 8px;
+  }
+  .logo img {
+    width: 34px;
+  }
+  header > nav {
+    display: none;
+  }
+  .phone {
+    margin-left: auto;
+    margin-right: 22px;
+  }
+  .menu {
+    display: block;
+  }
+  .menu summary {
+    padding: 0 6px;
+    min-height: 44px;
+  }
+  .menu nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    box-shadow: 0 8px 20px #0002;
+    padding: 20px;
+    align-items: start;
+    flex-direction: column;
+    gap: 18px;
+  }
+  #search {
+    flex-wrap: wrap;
+  }
+  #search label:nth-child(2) {
+    width: 28%;
+  }
+  footer {
+    grid-template-columns: 1fr 1fr;
+  }
+  .strip div {
+    height: 46px;
+  }
+  .strip input[type="search"] {
+    font-size: 16px;
+  }
+  .strip div:before {
+    top: 30%;
+  }
+}
+@media (max-width: 760px) {
+  header {
+    font-size: 14px;
+    height: 60px;
+  }
+  .logo {
+    width: auto;
+    font-size: 20px;
+    gap: 5px;
+    transform: scaleX(1.05);
+  }
+  .logo img {
+    width: 28px;
+  }
+  .phone {
+    margin-right: 8px;
+  }
+  .hero {
+    height: auto;
+    padding-top: 34px;
+  }
+  .intro {
+    width: auto;
+    font-size: clamp(14px, 3.8vw, 20px);
+  }
+  .intro h1 {
+    font-size: 10.1vw;
+    line-height: 1.04;
+    margin: 16px 0;
+  }
+  .intro p {
+    font-size: clamp(16px, 4.4vw, 25px);
+    width: 95%;
+    max-width: 34ch;
+    margin-bottom: 22px;
+  }
+  .intro .actions {
+    gap: 4vw;
+    font-size: 3.85vw;
+  }
+  .intro .btn {
+    padding: 0.95em 0.8em;
+  }
+  .model {
+    position: relative;
+    width: min(90vw, 100%);
+    height: 89vw;
+    right: auto;
+    top: auto;
+    margin: 3vw auto 0;
+  }
+  .model:after {
+    filter: blur(3vw);
+  }
+  .strip {
+    display: block;
+    padding: 24px var(--pad) 28px;
+  }
+  .strip label {
+    font-size: 7vw;
+  }
+  .strip div {
+    width: 100%;
+    height: 48px;
+    margin-top: 16px;
+  }
+  .strip input[type="search"] {
+    padding: 0 8px;
+    font-size: clamp(12px, 3.6vw, 16px);
+  }
+  .strip div:before,
+  .strip div:after {
+    display: none;
+  }
+  .strip button {
+    width: 48px;
+    font-size: 26px;
+  }
+  .block,
+  footer {
+    padding: 44px var(--pad);
+  }
+  h1 {
+    font-size: 10vw;
+  }
+  h2 {
+    font-size: 8vw;
+    margin-bottom: 24px;
+  }
+  h3 {
+    font-size: 6.8vw;
+  }
+  .lead p,
+  .blue p {
+    font-size: 1.12rem;
+  }
+  .split,
+  article,
+  article:nth-of-type(even),
+  footer,
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fields {
+    gap: 0;
+  }
+  strong {
+    font-size: 11vw;
+  }
+  article {
+    margin-top: 32px;
+  }
+  article:nth-of-type(even) figure {
+    order: 0;
+  }
+  .partners {
+    grid-template-columns: 1fr 1fr;
+  }
+  .partners img {
+    height: 24vw;
+    padding: 5vw;
+  }
+  .actions:not(.intro .actions) {
+    flex-wrap: wrap;
+  }
+  #search {
+    gap: 12px;
+  }
+  #search label:first-child {
+    flex-basis: 100%;
+  }
+  #search label:nth-child(2) {
+    width: 100%;
+  }
+  #results > div,
+  #results label {
+    display: grid;
+    gap: 8px;
+  }
+  #results > div {
+    position: relative;
+  }
+  #results label {
+    grid-template-columns: auto 1fr;
+  }
+  #results span {
+    grid-column: 1/-1;
+  }
+  #results button {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    font-size: 13px;
+  }
+  #pages {
+    gap: 2px;
+  }
+  .contact a:not(.btn) {
+    font-size: 1.2rem;
+  }
+}
+@media (max-width: 380px) {
+  header {
+    font-size: 12px;
+  }
+  .logo {
+    font-size: 16px;
+  }
+  .logo img {
+    width: 22px;
+  }
+  .phone {
+    margin-right: 0;
+  }
+  .menu summary {
+    padding: 0 2px 0 8px;
+  }
+  #results code {
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .strip input[type="search"] {
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  .intro .actions {
+    gap: 3vw;
+  }
+}
+@media (min-width: 761px) and (max-width: 1024px) {
+  .intro {
+    font-size: 1.75vw;
+  }
+  .intro p {
+    font-size: 2vw;
+    width: 39vw;
+  }
+  .intro .btn {
+    min-height: 40px;
+  }
+}
