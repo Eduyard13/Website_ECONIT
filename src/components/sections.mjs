@@ -4,7 +4,7 @@ import { cta, img, link, section } from "./ui.mjs";
 import data from "../data/fkko.json" with { type: "json" };
 export const stats = section(
   "Одна технология. Разные масштабы применения",
-  `<div class="split"><div><strong>${data.unique}</strong>уникальных кодов ФККО на ${date}<br>${link("fkko/", "Проверить перечень")}</div><div><strong>от 1 млн м³</strong>вместимость карьеров в проектах рекультивации по данным компании<br>${link("company/", "Опыт ЭКОНИТ")}</div></div>`,
+  `<div class="split"><div><strong>${data.unique}</strong>уникальных кодов ФККО на ${date}<br>${link("fkko/", "Проверить перечень")}</div><div><strong>${partners.length}</strong>партнёров в строительстве и переработке<br>${link("company/", "Опыт ЭКОНИТ")}</div></div>`,
   "dark",
 );
 export const processBlock = (home = false) =>
@@ -44,7 +44,7 @@ export const docs = (home = false) =>
   );
 export const trust = section(
   "Нам доверяют",
-  `<p>Партнёры ЭКОНИТ в строительстве и обращении с отходами</p><div class="partners">${partners.map((name, i) => `<img loading="lazy" tabindex="0" alt="${name}" title="${name}" src="${url("images/partners/" + (i + 2) + ".webp")}">`).join("")}</div>${link("company/", "О компании")}`,
+  `<p>Партнёры ЭКОНИТ в строительстве и обращении с отходами</p><div class="partners">${partners.map((name, i) => `<img loading="lazy" tabindex="0" alt="${name}" title="${name}" src="${url("images/partners/" + (i + 2) + ".webp")}">`).join("")}</div>`,
 );
 export const consultation = section(
   "Подходит ли технология ЭКОНИТ для вашей площадки?",

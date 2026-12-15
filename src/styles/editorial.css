@@ -1,0 +1,63 @@
+.logo svg{width:clamp(135px,12.8vw,250px);display:block}
+header .logo{color:#202124}
+header .symbol{fill:#073f92}
+footer .logo{color:#fff}
+footer .logo svg{width:clamp(160px,14vw,250px)}
+header>nav{gap:1.55vw}
+.social b{display:none}
+.picture{background:url(images/editorial.webp) 0 0/201% 201%;aspect-ratio:1.5;border-radius:20px}
+.samples{background-position:100% 0}
+.folder{background-position:0 100%}
+.terrain{background-position:100% 100%}
+.visual,.conversation,.guide{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.visual,.connect{padding-block:4vw}
+.visual h1,.conversation h1{font-size:clamp(42px,4.7vw,100px);line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
+.visual p,.conversation p{font-size:clamp(17px,1.42vw,29px);color:#475668;line-height:1.5;margin:1.2em 0}
+.guide img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:18px}
+.guide a{display:grid;align-items:baseline;grid-template-columns:2em 1fr 1em;gap:1em;padding:1.45em 0;border-top:1px solid var(--line)}
+.guide h3{font-size:1.3em;letter-spacing:-.03em;margin-bottom:.35em}
+.guide span{color:#515f72;font-size:.95em}
+.guide small,.guide i{color:var(--blue)}
+.guide a:hover{transform:translateX(5px)}
+.connect{background:linear-gradient(145deg,#faf9f6,#e9eef5)}
+.connect small{color:var(--blue);text-transform:uppercase;letter-spacing:.11em;font-size:clamp(12px,.9vw,17px);font-weight:620;margin-bottom:1.5em}
+.conversation h1{font-size:clamp(48px,5.75vw,108px);max-width:11ch}
+.conversation p{max-width:44ch}
+.channels{display:grid;grid-template-columns:1fr 1.15fr 1.35fr;gap:1.3vw;margin:3vw 0}
+.channel{background:#ffffffdf;padding:2vw;border-radius:16px;box-shadow:0 5px 25px #283e6108;transition:box-shadow .3s,transform .3s}
+.channel:hover{transform:translateY(-3px);box-shadow:0 14px 30px #283e6112}
+.channel>a{display:block;font-size:clamp(19px,1.65vw,38px);font-weight:590;letter-spacing:-.035em}
+.channel>button,.bank button{color:var(--blue);font-size:max(14px,.84em)}
+.channel>button:hover,.bank button:hover{text-decoration:underline}
+.connect .social{gap:6px;justify-content:space-between}
+.connect .social :is(a,button){border-radius:12px;width:32%;height:auto;min-height:76px;padding:10px 0;gap:6px}
+.connect .social b{display:block;font-weight:540;font-size:clamp(12px,.88vw,18px)}
+.connect .social svg{width:24px;height:24px}
+.connect .social button span{right:auto;left:0}
+.bank{border-top:1px solid #c2cdda;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:1.6em;font-size:.92em}
+.bank h2,.bank strong{font-size:1.12em;margin:0;letter-spacing:-.02em}
+.bank strong{font-weight:510}
+@media(min-width:1025px) and (max-width:1150px){header>nav{gap:1.1vw}header{font-size:13px}}
+@media(max-width:1024px){
+ .channels{grid-template-columns:1fr 1fr;gap:16px}
+ .channel{padding:24px}
+ .mess{grid-column:1/-1}
+ .visual h1,.conversation h1{font-size:4.7vw}
+ .guide{gap:3vw}
+ .guide a{gap:8px;grid-template-columns:1.5em 1fr 1em}
+}
+@media(max-width:760px){
+ .logo svg{width:min(36vw,154px)}
+ .visual,.conversation,.guide,.channels{grid-template-columns:1fr}
+ .visual,.conversation,.guide{gap:24px}
+ .visual,.connect{padding-block:32px}
+ .visual h1,.conversation h1{font-size:clamp(33px,9vw,58px)}
+ .picture{border-radius:14px}
+ .channel{padding:20px}
+ .channel small{margin-bottom:12px}
+ .channels{margin:18px 0 30px}
+ .channel>a{font-size:clamp(18px,5.9vw,26px)}
+ .bank{align-items:flex-start;flex-direction:column;gap:10px;font-size:1em}
+ .bank h2{font-size:26px;margin-bottom:10px}
+ .guide img{height:auto}
+}

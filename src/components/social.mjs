@@ -6,6 +6,6 @@ const icons = {
 };
 export const social = '<div class="social">'+Object.entries(icons).map(([name,shape])=>{
   const svg='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+shape+'</svg>';
-  return messengers[name] ? `<a href="${messengers[name]}" target="_blank" rel="noopener noreferrer" aria-label="${name}" title="${name}">${svg}</a>` :
-  `<button type="button" aria-disabled="true" aria-label="MAX — ссылка скоро появится">${svg}<span>Ссылка скоро появится</span></button>`;
+  return messengers[name] ? `<a href="${messengers[name]}" target="_blank" rel="noopener noreferrer" aria-label="${name}" title="${name}">${svg}<b>${name}</b></a>` :
+  `<button type="button" aria-disabled="true" aria-label="MAX — ссылка скоро появится">${svg}<b>MAX</b><span>Ссылка скоро появится</span></button>`;
 }).join("")+"</div>";
