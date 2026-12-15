@@ -14,6 +14,6 @@ export default {
  ${channel("Телефон",phone,tel,"Скопировать номер")}
  ${channel("Электронная почта",mail,"mailto:"+mail,"Скопировать адрес")}
  <div class="channel mess"><small>Мессенджеры</small>${social}</div></div>
- <div class="bank"><h2>Реквизиты</h2><strong>${company}</strong><span>ИНН ${inn}</span><span>ОГРН ${ogrn}</span><button data-copy="${company} · ИНН ${inn} · ОГРН ${ogrn}">Скопировать реквизиты</button></div>
+ <div class="bank" id="details"><h2>Реквизиты</h2><strong>${company}</strong><span>ИНН ${inn}</span><span>ОГРН ${ogrn}</span><button data-copy="${company} · ИНН ${inn} · ОГРН ${ogrn}">Скопировать реквизиты</button></div>
  </section>`
 };

@@ -29,7 +29,7 @@ function scene(host, images) {
     float X=x*cos(a)+depth*sin(a);
     float Z=depth*cos(a)-x*sin(a);
     float Y=(.5-y)*cos(b)-Z*sin(b);
-    gl_Position=vec4(X*.89,(Y+pose.z)*.856,-Z*.35,1.);
+    gl_Position=vec4(X*(.96-.19*pose.w),Y*(.93-.29*pose.w)+pose.z,-Z*.35,1.);
     light=1.+a*x*.35+b*(grain-.5);
   }`);
   shader(gl.FRAGMENT_SHADER,`
@@ -81,53 +81,75 @@ function scene(host, images) {
     for(let i=2;i>=0;i--){
       gl.bindTexture(gl.TEXTURE_2D,textures[i]);
       gl.uniform4f(pose,yaw+(1-i)*.043*Math.sin(t),pitch,
-        [.63,-.04,-.648][i]+(1-i)*gap+.025*Math.sin(t+i),0);
+        (1-i)*(.265+.39*gap)-.014+.008*Math.sin(t+i),gap);
       gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
     }
   };
 }
 export async function start(host){
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-  reduced.addEventListener("change",()=>host.classList.toggle("rendered",!reduced.matches&&!!host.querySelector("canvas")));
-  if(reduced.matches)return;
   const images=Array.from(host.querySelectorAll("img"));
-  await Promise.all(images.map(img=>img.decode()));
-  let draw,paused=false,freeze=0;
-  const toggle=document.createElement("button");
-  toggle.className="motion";
+  let draw, paused=false, manual=null, visible=true, frame=0, last=0;
+  let gap=.25, x=0,y=0,dx=0,dy=0;
+  const control=document.createElement("button");
+  control.className="separate";
+  host.after(control);
+  const pause=document.createElement("button");
+  pause.className="motion";
+  control.after(pause);
   function label(){
-    toggle.textContent=paused?"▶":"Ⅱ";
-    toggle.setAttribute("aria-label",paused?"Продолжить анимацию":"Приостановить анимацию");
+    pause.textContent=paused?"▶":"Ⅱ";
+    pause.setAttribute("aria-label",paused?"Продолжить анимацию":"Приостановить анимацию");
   }
   label();
-  host.after(toggle);
-  toggle.onclick=()=>{
-    paused=!paused;
-    host.classList.toggle("paused",paused);
-    label();
-    if(!draw)return;
-    if(paused)freeze=performance.now();
-    else {begin+=performance.now()-freeze;resume()}
-  };
-  draw=scene(host,images);
-  if(!draw)return;
-  let x=0,y=0,dx=0,dy=0,frame=0,visible=false,begin=performance.now(),last=0;
-  host.onpointermove=host.onpointerdown=e=>{
-    const r=host.getBoundingClientRect();
-    dx=((e.clientX-r.left)/r.width-.5)*.28;
-    dy=((e.clientY-r.top)/r.height-.5)*.12;
-  };
-  host.onpointerleave=host.onpointercancel=()=>{dx=dy=0};
-  function render(now){
-    if(paused||!visible||reduced.matches)return;
-    frame=requestAnimationFrame(render);
-    if(now-last<30)return;
-    last=now;
-    const t=(now-begin)/1000, intro=Math.exp(-2*t),scroll=Math.min(1,scrollY/host.clientHeight);
-    x+=(dx-x)*.12;y+=(dy-y)*.12;
-    draw(x+.124*Math.sin(t*1.1)-intro*.23,y+.024*Math.cos(t),-.29*intro+.06*Math.sin(t*1.55)+scroll*.074,t*1.35);
+  const begin=performance.now();
+  function progress(){
+    if(manual!==null)return manual;
+    if(reduced.matches)return .48;
+    const distance=innerWidth>760?Math.min(innerHeight*.30,innerWidth*.19):Math.min(220,innerWidth*.48);
+    return Math.max(0,Math.min(1,scrollY/distance));
   }
-  function resume(){cancelAnimationFrame(frame);frame=requestAnimationFrame(render)}
-  reduced.addEventListener("change",resume);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resume()}).observe(host);
+  function paint(now){
+    const t=(now-begin)/1000;
+    const target=progress();
+    gap+= (target-gap)*(reduced.matches?1:.21);
+    if(Math.abs(target-gap)<.001)gap=target;
+    x+=(dx-x)*.12;y+=(dy-y)*.12;
+    const text=target>.5?"Собрать слои":"Раздвинуть слои";
+    if(control.textContent!==text)control.textContent=text;
+    if(draw&&host.classList.contains("rendered")){
+      draw(x+.045*Math.sin(t),y+.015*Math.cos(t),gap,t);
+    }else{
+      images.forEach((img,i)=>{
+        const center=[.25,.56,.75][i];
+        const dest=.5+(i-1)*(.13+.193*gap);
+        img.style.setProperty("--shift",((dest-center)*195)+"%");
+        img.style.setProperty("--zoom",String(.96-.32*gap));
+      });
+    }
+  }
+  function loop(now){
+    if(!visible||paused||reduced.matches)return;
+    frame=requestAnimationFrame(loop);
+    if(now-last>24){last=now;paint(now)}
+  }
+  function resume(){cancelAnimationFrame(frame);paint(performance.now());frame=requestAnimationFrame(loop)}
+  function toggle(){
+    manual=progress()>.5?0:1;
+    paused=false;label();resume();
+  }
+  control.onclick=host.onclick=toggle;
+  pause.onclick=()=>{paused=!paused;label();if(!paused)resume()};
+  addEventListener("scroll",()=>{manual=null},{passive:true});
+  host.onpointermove=e=>{
+    const r=host.getBoundingClientRect();
+    dx=((e.clientX-r.left)/r.width-.5)*.24;
+    dy=((e.clientY-r.top)/r.height-.5)*.1;
+  };
+  host.onpointerleave=()=>{dx=dy=0};
+  reduced.onchange=resume;
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!paused)resume()}).observe(host);
+  resume();
+  await Promise.all(images.map(img=>img.decode()));
+  if(!reduced.matches){draw=scene(host,images);resume()}
 }

@@ -44,7 +44,7 @@ export const docs = (home = false) =>
   );
 export const trust = section(
   "Нам доверяют",
-  `<p>Партнёры ЭКОНИТ в строительстве и обращении с отходами</p><div class="partners">${partners.map((name, i) => `<img loading="lazy" tabindex="0" alt="${name}" title="${name}" src="${url("images/partners/" + (i + 2) + ".webp")}">`).join("")}</div>`,
+  `<p>Партнёры ЭКОНИТ в строительстве и обращении с отходами</p><div class="partners" id="partners">${partners.map((name, i) => `<img loading="lazy" tabindex="0" alt="${name}" title="${name}" src="${url("images/partners/" + (i + 2) + ".webp")}">`).join("")}</div>`,
 );
 export const consultation = section(
   "Подходит ли технология ЭКОНИТ для вашей площадки?",

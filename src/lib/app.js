@@ -66,7 +66,7 @@ document.addEventListener("click", (e) => {
     $(".menu").open = false;
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && $(".menu").open) {
+  if (e.key === "Escape" && !document.querySelector(".drop[open]") && $(".menu").open) {
     $(".menu").open = false;
     $(".menu summary").focus();
   }
@@ -214,4 +214,33 @@ async function catalog() {
   ).json();
   render();
 }
-if ($(".model")) import("./relief.js").then(m=>m.start($(".model"))).catch(()=>{});
+if ($(".model")) import(new URL("relief.js?v=6",import.meta.url).href).then(m=>m.start($(".model"))).catch(()=>{});
+const header=$("header");
+function shrink(){ header.classList.toggle("compact",scrollY>45) }
+shrink();
+addEventListener("scroll",shrink,{passive:true});
+document.querySelectorAll("details.drop").forEach((el)=>{
+  const drop=/** @type {HTMLDetailsElement} */(el);
+  let hover=false,delay;
+  drop.onpointerenter=e=>{
+    if(e.pointerType!=="mouse"||innerWidth<=1024)return;
+    clearTimeout(delay);
+    if(!drop.open){hover=true;drop.open=true}
+  };
+  drop.onpointerleave=()=>{delay=setTimeout(()=>{
+    if(innerWidth>1024&&!drop.matches(":focus-within"))drop.open=false;
+    hover=false
+  },180)};
+  drop.querySelector("summary").onclick=e=>{
+    if(hover&&drop.open&&e.detail){e.preventDefault();hover=false}
+  };
+  drop.addEventListener("focusout",()=>setTimeout(()=>{if(!drop.matches(":focus-within"))drop.open=false},0));
+  document.addEventListener("click",e=>{
+    const target=/** @type {Element} */(e.target);
+    if(!drop.contains(target)||target.closest("a"))drop.open=false;
+    if(target.closest(".menu a"))$(".menu").open=false;
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&drop.open){drop.open=false;drop.querySelector("summary").focus()}
+  });
+});

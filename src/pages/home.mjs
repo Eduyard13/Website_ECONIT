@@ -8,5 +8,5 @@ export default {
   title: "Переработка строительных отходов и грунтов",
   description:
     "Технология ЭКОНИТ для производственных площадок и рекультивации карьеров. Поиск по перечню ФККО и бесплатная консультация.",
- body: hero + search + guide + stats + consultation,
+ body: '<div class="stage">' + hero + "</div>" + search + guide + stats + consultation,
 };
