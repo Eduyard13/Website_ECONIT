@@ -42,3 +42,8 @@ header>nav{gap:2vw}
  .opening .explore{padding:.75em 1em}
 }
 @media(min-width:1025px) and (max-width:1180px){header>nav{gap:1.2vw}.navpair summary{width:24px}}
+.catalog .xls-head h1{font-size:clamp(32px,3.55vw,78px);line-height:1.09;max-width:24ch;text-wrap:balance}
+.xls-head .xls-tools,.xls-head>.xls-download{flex-shrink:0}
+.samples-opening .explore{max-width:100%;text-wrap:balance}
+.samples-opening .arrow{flex:none}
+@media(max-width:480px){.catalog .xls-head h1{font-size:8vw}.materials summary{font-size:19px;gap:12px}}

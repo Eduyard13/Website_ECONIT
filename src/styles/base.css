@@ -240,6 +240,8 @@ summary::-webkit-details-marker {
 .materials:has(details:first-child[open]) img:first-child,
 .materials:has(details:nth-child(2)[open]) img:nth-child(2),
 .materials:has(details:nth-child(3)[open]) img:nth-child(3),
+.materials:has(details:nth-child(4)[open]) img:nth-child(4),
+.materials:has(details:nth-child(5)[open]) img:nth-child(5),
 .materials:not(:has([open])) img:first-child {
   display: block;
   animation: enter 0.4s ease;
