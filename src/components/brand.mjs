@@ -1,10 +1,12 @@
 import {url} from "../data/site.mjs";
 export const logo = `<a class="logo" href="${url()}" aria-label="ЭКОНИТ — главная">
-<svg viewBox="0 0 422 94" aria-hidden="true" fill="currentColor">
-<path class="symbol" d="M51 29 86 0h54l-21 22H90l-10 7ZM8 61l28-25h47l9-7h49l-22 23H87l-12 9ZM0 94l26-25h51l12-9h54l-37 34Z"/>
-<g transform="translate(158,18)">
-<path d="M1 10C14 -9 46 -1 46 24S15 57 1 39L11 32Q24 45 33 29H15V19H33Q24 3 11 16Z"/>
-<path d="M51 1h12v17L79 1h15L73 23l22 24H79L63 29v18H51Z"/>
-<path fill-rule="evenodd" d="M116 0a24 24 0 1 0 0 48 24 24 0 1 0 0-48M116 11a12 13 0 1 1 0 26 12 13 0 1 1 0-26"/>
-<path d="M145 1h12v17h18V1h12v46h-12V29h-18v18h-12ZM194 1h12v26l19-26h11v46h-12V21l-19 26h-11ZM240 1h40v11h-14v35h-12V12h-14Z" transform="translate(18 0) scale(.875 1)"/>
-</g></svg></a>`;
+<svg viewBox="128 42 603 98" aria-hidden="true" fill="currentColor">
+  <g class="symbol">
+    <path d="M128 69L145 42.5H245L258.5 59V121L247 136H144.5L129 112H151L155 117H236L239 114V99H158V81H239V66L236 63H156L152 69Z"/>
+    <path d="M271 73H286V94.5H322L345 70L356 78L335 101.5L356 124L345 133L322 109H286V130H271Z"/>
+    <path fill-rule="evenodd" d="M376 73H439L450 84V119L439 130H376L365.5 119V84ZM383 88L380 91V112L383 115H432L435 112V91L432 88Z"/>
+  </g>
+  <path d="M463.5 73H478V94.5H522V73H537V130H522V109H478V130H463.5Z"/>
+  <path d="M551 73H565.5V111L622 66V130.5H607.5V94L551 139.5Z"/>
+  <path d="M634 89L644 72.5H719L730.5 89H714L711 85.5H689.5V131H675V85.5H653L650 89Z"/>
+</svg></a>`;

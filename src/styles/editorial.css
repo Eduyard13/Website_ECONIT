@@ -1,6 +1,7 @@
 .logo svg{width:clamp(135px,12.8vw,250px);display:block}
-header .logo{color:#202124}
-header .symbol{fill:#073f92}
+header .logo{color:#202832}
+header .symbol{fill:#06428a}
+footer .logo .symbol{fill:#a8cdff}
 footer .logo{color:#fff}
 footer .logo svg{width:clamp(160px,14vw,250px)}
 header>nav{gap:1.55vw}
